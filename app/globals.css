@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-800 antialiased;
+    font-family: 'Segoe UI', Tahoma, 'Noto Sans Thai', sans-serif;
+  }
+
+  /* Increase base font size for elderly-friendly readability */
+  p, label, li {
+    @apply text-base leading-relaxed;
+  }
+
+  /* Large tap targets on mobile */
+  input, select, textarea {
+    @apply text-base;
+    min-height: 48px;
+  }
+
+  textarea {
+    min-height: 96px;
+  }
+}
+
+@layer components {
+  .field-label {
+    @apply block text-sm font-semibold text-gray-700 mb-1.5;
+  }
+
+  .field-input {
+    @apply w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-base
+           focus:outline-none focus:border-brand-primary
+           transition-colors duration-150 bg-white;
+  }
+
+  .field-error {
+    @apply mt-1.5 text-sm text-red-600;
+  }
+
+  .btn-primary {
+    @apply bg-brand-primary text-white font-bold py-4 px-8 rounded-xl
+           hover:bg-brand-primary-dk active:scale-95 transition-all
+           disabled:opacity-50 disabled:cursor-not-allowed
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-gray-600 font-semibold py-4 px-8 rounded-xl
+           border-2 border-gray-200 hover:border-gray-300
+           active:scale-95 transition-all
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400;
+  }
+}
