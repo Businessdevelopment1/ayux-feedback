@@ -54,16 +54,16 @@ export async function POST(req: NextRequest) {
   const headers = corsHeaders(origin);
 
   // Optional token protection
-  const secret = process.env.SUBMIT_SECRET_TOKEN;
-  if (secret) {
-    const provided = req.headers.get("x-submit-token");
-    if (provided !== secret) {
-      return NextResponse.json(
-        { ok: false, error: "Unauthorized" },
-        { status: 401, headers }
-      );
-    }
-  }
+  // const secret = process.env.SUBMIT_SECRET_TOKEN;
+// if (secret) {
+//   const provided = req.headers.get("x-submit-token");
+//   if (provided !== secret) {
+//     return NextResponse.json(
+//       { ok: false, error: "Unauthorized" },
+//       { status: 401, headers }
+//     );
+//   }
+// }
 
   // Parse body
   let body: unknown;
